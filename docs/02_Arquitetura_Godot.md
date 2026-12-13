@@ -89,6 +89,7 @@ res://
   - Para criar a Fase 2 no futuro, basta instanciar/herdar `BaseLevel.tscn` e cadastrar `"res://scenes/levels/Level_02.tscn"` no array `LEVELS` de `GameState.gd`. Quando `LEVELS` tiver mais de uma fase, `LevelCompleteUI` exibirá automaticamente o botão **Próxima Fase**.
 - **`HealthComponent`:**
   - Reutilizado por `Player`, `EnemyPatrol` e `EnemyChaser`, isolando lógica de HP, i-frames e morte via sinais (`health_changed`, `damaged`, `died`).
+  - **Regra de commit:** `infinite_health` em `Player.tscn` deve sempre estar `false` antes de qualquer commit/push.
 - **`SpriteSheetHelper` & `StringstarMapBuilder`:**
   - Evitam `.tscn`/`.tres` gigantes ou dados binários frágeis de `TileMapLayer`, mantendo os arquivos de cena curtos, legíveis e leves.
   - `StringstarMapBuilder` usa `@tool` para exibir o mapa `16×16` completo (incluindo plataformas *one-way*) tanto no editor quanto em execução.
