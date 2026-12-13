@@ -11,6 +11,7 @@ status: implementado-fase-1
 # 02 — Arquitetura Técnica (Godot Engine)
 
 > [!INFO] Configuração Aplicada em `project.godot`
+> - **Nome do Projeto:** `Olyra` (`config/name="Olyra"`)
 > - **Cena Principal:** `res://scenes/main/MainMenu.tscn`
 > - **Autoloads:** `GameState` (`res://scripts/autoload/GameState.gd`) e `AudioManager` (`res://scripts/autoload/AudioManager.gd`)
 > - **Viewport / Janela:** `640×360` (janela `1280×720` no PC), `stretch/mode="canvas_items"`, `stretch/aspect="expand"`, `handheld/orientation=0` (landscape)

@@ -1,7 +1,7 @@
 ---
 tags:
   - gdd
-  - alfa
+  - olyra
   - plataforma-2d
   - mobile
 status: mvp-fase-1-implementado
@@ -11,7 +11,7 @@ fase_atual: Fase 1 (MVP)
 # 01 — Resumo do GDD (Game Design Document)
 
 > [!INFO] Visão Geral do Projeto
-> **Alfa** é um jogo mobile de **plataforma 2D dividido por fases**, focado em **saltos de precisão** e **combate contra inimigos em áreas específicas**. A direção visual adotada é **Pixel Art** leve e enxuta (**108,64 KB** totais em `res://assets/`).
+> **Olyra** é um jogo mobile de **plataforma 2D dividido por fases**, focado em **saltos de precisão** e **combate contra inimigos em áreas específicas**. A protagonista (cujo nome dá título ao jogo, mas permanece oculto como `???` durante a Fase 1 por conta da amnésia) segue em um estilo **Pixel Art** leve e enxuto (**1.374,24 KB** totais em `res://assets/`).
 
 ---
 

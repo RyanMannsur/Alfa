@@ -17,12 +17,12 @@ func _on_level_intro() -> void:
 
 	var intro_lines: Array[Dictionary] = [
 		{
-			"speaker": "Protagonista",
+			"speaker": "???",
 			"color": COLOR_PLAYER,
-			"text": "...Minha cabeça... Onde eu estou? Não me lembro de nada...",
+			"text": "...Minha cabeça... Onde eu estou? Não me lembro nem do meu nome...",
 		},
 		{
-			"speaker": "Protagonista",
+			"speaker": "???",
 			"color": COLOR_PLAYER,
 			"text": "Essa marca no meu peito está queimando. Preciso encontrar uma saída deste lugar.",
 		},
@@ -52,7 +52,7 @@ func _before_level_complete(on_finished: Callable) -> void:
 			"text": "Você finalmente despertou... e ainda segura essa lâmina como se soubesse o que fez.",
 		},
 		{
-			"speaker": "Protagonista",
+			"speaker": "???",
 			"color": COLOR_PLAYER,
 			"text": "Quem é você?! Que lugar é este, e por que aquelas criaturas me atacaram?",
 		},

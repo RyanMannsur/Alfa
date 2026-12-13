@@ -3,14 +3,16 @@ tags:
   - lore
   - narrativa
   - fantasia-sombria
-  - alfa
+  - olyra
 status: fase-1-implementada
 ---
 
 # 04 — Lore e Narrativa (Fantasia Sombria)
 
 > [!INFO] Premissa Central
-> Em um mundo de **Fantasia Sombria** (inspirado em *Hollow Knight* e *Castlevania*), a protagonista acorda sem memória com pequenos chifres, uma adaga cerimonial e uma marca ardendo no peito. Sem saber, **ela é a própria chave viva de uma prisão antiga** — e o personagem encapuzado que a guia nos portais é o verdadeiro prisioneiro/vilão manipulando-a para ser libertado por dentro.
+> Em **Olyra**, um jogo de **Fantasia Sombria** (inspirado em *Hollow Knight* e *Castlevania*), a protagonista **Olyra** acorda sem memória com pequenos chifres, uma adaga cerimonial e uma marca ardendo no peito. Sem saber, **ela é a própria chave viva de uma prisão antiga** — e o personagem encapuzado que a guia nos portais é o verdadeiro prisioneiro/vilão manipulando-a para ser libertado por dentro.
+>
+> **Identidade nos Diálogos:** Embora o título do jogo já seja **Olyra**, nos diálogos da Fase 1 o nome dela aparece como **`???`**, pois ela ainda não lembra quem é — o nome verdadeiro será revelado gradualmente em fases futuras.
 
 ---
 
