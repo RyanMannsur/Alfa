@@ -1,0 +1,268 @@
+extends CharacterBody2D
+## Protagonista feminina com movimentação de plataforma de precisão e ataque corpo a corpo.
+
+signal health_changed(current: int, max_health: int)
+signal died
+
+const TEX_IDLE := preload("res://assets/sprites/player/idle.png")
+const TEX_WALK := preload("res://assets/sprites/player/walk.png")
+const TEX_FROM_IDLE := preload("res://assets/sprites/player/from_idle.png")
+const TEX_SLASH := preload("res://assets/vfx/dagger_slash.png")
+const TEX_JUMP_RING := preload("res://assets/vfx/double_jump_ring.png")
+const TEX_STEP_PUFF := preload("res://assets/vfx/footstep_puff.png")
+
+@export_group("Movimento")
+@export var move_speed: float = 155.0
+@export var acceleration: float = 1400.0
+@export var friction: float = 1600.0
+
+@export_group("Pulo e Gravidade")
+@export var jump_velocity: float = -315.0
+@export var gravity: float = 920.0
+@export var fall_gravity_multiplier: float = 1.45
+@export var jump_cut_multiplier: float = 0.5
+@export var coyote_time: float = 0.11
+@export var jump_buffer_time: float = 0.11
+
+@export_group("Combate")
+@export var attack_damage: int = 1
+@export var attack_duration: float = 0.22
+@export var attack_cooldown: float = 0.30
+
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var health: HealthComponent = $HealthComponent
+@onready var attack_pivot: Node2D = $AttackPivot
+@onready var attack_hitbox: Area2D = $AttackPivot/AttackHitbox
+@onready var attack_shape: CollisionShape2D = $AttackPivot/AttackHitbox/CollisionShape2D
+@onready var slash_vfx: AnimatedSprite2D = $AttackPivot/SlashVfx
+
+var _facing: int = 1
+var _coyote_timer: float = 0.0
+var _jump_buffer_timer: float = 0.0
+var _attack_timer: float = 0.0
+var _attack_cooldown_timer: float = 0.0
+var _is_attacking: bool = false
+var _controls_locked: bool = false
+var _was_on_floor: bool = false
+var _stomp_blocked_until_land: bool = false
+var _hit_targets: Array[Node] = []
+
+
+func _ready() -> void:
+	add_to_group(&"player")
+	_setup_animations()
+	sprite.flip_h = (_facing > 0)
+	attack_pivot.scale.x = float(_facing)
+
+	attack_shape.disabled = true
+	slash_vfx.visible = false
+	slash_vfx.animation_finished.connect(_on_slash_finished)
+	attack_hitbox.body_entered.connect(_on_attack_hitbox_body_entered)
+
+	health.health_changed.connect(func(c: int, m: int) -> void: health_changed.emit(c, m))
+	health.damaged.connect(_on_damaged)
+	health.died.connect(_on_died)
+	health_changed.emit(health.current_health, health.max_health)
+
+
+func _physics_process(delta: float) -> void:
+	if health.is_dead():
+		return
+
+	_update_timers(delta)
+	_apply_gravity(delta)
+
+	if not _controls_locked:
+		_handle_movement(delta)
+		_handle_jump()
+		_handle_attack()
+	else:
+		velocity.x = move_toward(velocity.x, 0.0, friction * delta)
+
+	move_and_slide()
+	_handle_landing_fx()
+	_update_visuals()
+
+
+func apply_damage(amount: int, knockback_from_x: float) -> void:
+	## Chamado por inimigos ou perigos quando atingem a protagonista.
+	if _controls_locked or health.is_dead():
+		return
+	if health.take_damage(amount):
+		_stomp_blocked_until_land = true
+		var push_dir: float = signf(global_position.x - knockback_from_x)
+		if push_dir == 0.0:
+			push_dir = -float(_facing)
+		velocity = Vector2(push_dir * 185.0, -135.0)
+
+
+func can_stomp_enemy() -> bool:
+	## Impede que o recuo ao bater de frente no inimigo vire um pisão acidental no ar.
+	return not health.is_dead() and not _stomp_blocked_until_land and not is_on_floor() and velocity.y > 40.0
+
+
+func fall_into_pit() -> void:
+	## Chamado pela KillZone ao cair em um buraco.
+	health.kill()
+
+
+func bounce_from_stomp() -> void:
+	## Impulso vertical ao pisar na cabeça de um inimigo (estilo Mario).
+	var holding_jump: bool = Input.is_action_pressed(&"jump")
+	velocity.y = -320.0 if holding_jump else -250.0
+	_coyote_timer = 0.0
+	AudioManager.play_sfx(&"stomp")
+	OneShotVfx.spawn(get_parent(), global_position + Vector2(0, -2), TEX_JUMP_RING, 8, 2, 9, 22.0, false, Vector2(0.7, 0.7))
+
+
+func set_controls_locked(locked: bool) -> void:
+	_controls_locked = locked
+	if locked:
+		velocity = Vector2.ZERO
+		_end_attack()
+		sprite.play(&"idle")
+
+
+func _setup_animations() -> void:
+	var frames := SpriteFrames.new()
+	SpriteSheetHelper.add_strip_animation(frames, &"idle", TEX_IDLE, 10, 1, 10, 10.0, true)
+	SpriteSheetHelper.add_strip_animation(frames, &"walk", TEX_WALK, 4, 6, 24, 24.0, true)
+	SpriteSheetHelper.add_strip_animation(frames, &"jump", TEX_FROM_IDLE, 2, 1, 2, 8.0, false)
+	sprite.sprite_frames = frames
+	sprite.play(&"idle")
+
+	var slash_frames := SpriteFrames.new()
+	SpriteSheetHelper.add_strip_animation(slash_frames, &"slash", TEX_SLASH, 7, 1, 7, 28.0, false)
+	slash_vfx.sprite_frames = slash_frames
+
+
+func _update_timers(delta: float) -> void:
+	if is_on_floor():
+		_coyote_timer = coyote_time
+	else:
+		_coyote_timer = maxf(0.0, _coyote_timer - delta)
+
+	if Input.is_action_just_pressed(&"jump"):
+		_jump_buffer_timer = jump_buffer_time
+	else:
+		_jump_buffer_timer = maxf(0.0, _jump_buffer_timer - delta)
+
+	if _attack_cooldown_timer > 0.0:
+		_attack_cooldown_timer -= delta
+
+	if _is_attacking:
+		_attack_timer -= delta
+		if _attack_timer <= 0.0:
+			_end_attack()
+
+
+func _apply_gravity(delta: float) -> void:
+	if is_on_floor():
+		return
+	var mult: float = fall_gravity_multiplier if velocity.y > 0.0 else 1.0
+	velocity.y = minf(velocity.y + gravity * mult * delta, 520.0)
+
+
+func _handle_movement(delta: float) -> void:
+	var dir: float = Input.get_axis(&"move_left", &"move_right")
+	if absf(dir) > 0.05:
+		velocity.x = move_toward(velocity.x, dir * move_speed, acceleration * delta)
+		if not _is_attacking:
+			_set_facing(1 if dir > 0.0 else -1)
+	else:
+		velocity.x = move_toward(velocity.x, 0.0, friction * delta)
+
+
+func _handle_jump() -> void:
+	if _jump_buffer_timer > 0.0 and _coyote_timer > 0.0:
+		velocity.y = jump_velocity
+		_coyote_timer = 0.0
+		_jump_buffer_timer = 0.0
+		_stomp_blocked_until_land = false
+		AudioManager.play_sfx(&"jump")
+		OneShotVfx.spawn(get_parent(), global_position + Vector2(0, -2), TEX_JUMP_RING, 8, 2, 9, 20.0, false, Vector2(0.75, 0.75))
+
+	if Input.is_action_just_released(&"jump") and velocity.y < 0.0:
+		velocity.y *= jump_cut_multiplier
+
+
+func _handle_attack() -> void:
+	if not Input.is_action_just_pressed(&"attack"):
+		return
+	if _is_attacking or _attack_cooldown_timer > 0.0:
+		return
+
+	_is_attacking = true
+	_attack_timer = attack_duration
+	_attack_cooldown_timer = attack_cooldown
+	_hit_targets.clear()
+	attack_shape.disabled = false
+	slash_vfx.visible = true
+	slash_vfx.play(&"slash")
+	AudioManager.play_sfx(&"attack")
+
+
+func _end_attack() -> void:
+	_is_attacking = false
+	attack_shape.disabled = true
+
+
+func _on_slash_finished() -> void:
+	slash_vfx.visible = false
+
+
+func _on_attack_hitbox_body_entered(body: Node2D) -> void:
+	if not _is_attacking or body in _hit_targets:
+		return
+	if body.has_method(&"take_hit"):
+		_hit_targets.append(body)
+		body.take_hit(attack_damage, global_position.x)
+
+
+func _set_facing(dir: int) -> void:
+	if _facing == dir:
+		return
+	_facing = dir
+	# O spritesheet original da protagonista olha para a esquerda; flip_h=true aponta para a direita.
+	sprite.flip_h = (_facing > 0)
+	attack_pivot.scale.x = float(_facing)
+
+
+func _handle_landing_fx() -> void:
+	var on_floor_now: bool = is_on_floor()
+	if on_floor_now:
+		_stomp_blocked_until_land = false
+	if on_floor_now and not _was_on_floor and velocity.y >= 0.0:
+		OneShotVfx.spawn(get_parent(), global_position + Vector2(0, -2), TEX_STEP_PUFF, 8, 2, 9, 20.0, _facing < 0, Vector2(0.8, 0.8))
+	_was_on_floor = on_floor_now
+
+
+func _update_visuals() -> void:
+	if health.is_invulnerable():
+		sprite.modulate.a = 0.45 if int(Time.get_ticks_msec() / 70) % 2 == 0 else 1.0
+	else:
+		sprite.modulate.a = 1.0
+
+	if not is_on_floor():
+		if sprite.animation != &"jump":
+			sprite.play(&"jump")
+		return
+
+	if absf(velocity.x) > 15.0:
+		if sprite.animation != &"walk":
+			sprite.play(&"walk")
+	else:
+		if sprite.animation != &"idle":
+			sprite.play(&"idle")
+
+
+func _on_damaged(_amount: int) -> void:
+	AudioManager.play_sfx(&"player_hurt")
+	sprite.modulate = Color(1.0, 0.45, 0.45, 1.0)
+	var tween := create_tween()
+	tween.tween_property(sprite, "modulate", Color.WHITE, 0.18)
+
+
+func _on_died() -> void:
+	set_controls_locked(true)
+	died.emit()
