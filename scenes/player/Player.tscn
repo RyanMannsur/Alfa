@@ -28,6 +28,7 @@ shape = SubResource("CapsuleShape2D_body")
 script = ExtResource("2_health")
 max_health = 3
 invulnerability_time = 0.8
+infinite_health = true
 
 [node name="AttackPivot" type="Node2D" parent="."]
 position = Vector2(0, -20)

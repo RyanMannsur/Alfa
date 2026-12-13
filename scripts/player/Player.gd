@@ -3,6 +3,7 @@ extends CharacterBody2D
 
 signal health_changed(current: int, max_health: int)
 signal died
+signal stood_up
 
 const TEX_IDLE := preload("res://assets/sprites/player/idle.png")
 const TEX_WALK := preload("res://assets/sprites/player/walk.png")
@@ -43,13 +44,16 @@ var _attack_timer: float = 0.0
 var _attack_cooldown_timer: float = 0.0
 var _is_attacking: bool = false
 var _controls_locked: bool = false
+var _is_lying_down: bool = false
 var _was_on_floor: bool = false
 var _stomp_blocked_until_land: bool = false
+var _last_safe_position: Vector2 = Vector2.ZERO
 var _hit_targets: Array[Node] = []
 
 
 func _ready() -> void:
 	add_to_group(&"player")
+	_last_safe_position = global_position
 	_setup_animations()
 	sprite.flip_h = (_facing > 0)
 	attack_pivot.scale.x = float(_facing)
@@ -103,6 +107,10 @@ func can_stomp_enemy() -> bool:
 
 func fall_into_pit() -> void:
 	## Chamado pela KillZone ao cair em um buraco.
+	if health.infinite_health:
+		velocity = Vector2.ZERO
+		global_position = _last_safe_position + Vector2(0, -4)
+		return
 	health.kill()
 
 
@@ -120,7 +128,44 @@ func set_controls_locked(locked: bool) -> void:
 	if locked:
 		velocity = Vector2.ZERO
 		_end_attack()
+		if not _is_lying_down:
+			sprite.play(&"idle")
+
+
+func set_lying_down(lying: bool) -> void:
+	## Coloca a protagonista deitada no chão para cenas de despertar.
+	_is_lying_down = lying
+	if lying:
+		set_controls_locked(true)
+		sprite.play(&"jump")
+		sprite.pause()
+		sprite.frame = 0
+		sprite.rotation_degrees = -90.0
+		sprite.position = Vector2(-6.0, -11.0)
+	else:
+		sprite.rotation_degrees = 0.0
+		sprite.position = Vector2(0.0, -24.0)
 		sprite.play(&"idle")
+
+
+func stand_up() -> void:
+	## Anima a protagonista se levantando do chão e emite stood_up ao concluir.
+	if not _is_lying_down:
+		stood_up.emit()
+		return
+
+	var tween := create_tween()
+	tween.tween_interval(0.12)
+	tween.set_parallel(true)
+	tween.tween_property(sprite, "rotation_degrees", 0.0, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(sprite, "position", Vector2(0.0, -24.0), 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.set_parallel(false)
+	tween.finished.connect(func() -> void:
+		_is_lying_down = false
+		sprite.play(&"idle")
+		OneShotVfx.spawn(get_parent(), global_position + Vector2(0, -2), TEX_STEP_PUFF, 8, 2, 9, 18.0, false, Vector2(0.75, 0.75))
+		stood_up.emit()
+	)
 
 
 func _setup_animations() -> void:
@@ -232,12 +277,15 @@ func _handle_landing_fx() -> void:
 	var on_floor_now: bool = is_on_floor()
 	if on_floor_now:
 		_stomp_blocked_until_land = false
+		_last_safe_position = global_position
 	if on_floor_now and not _was_on_floor and velocity.y >= 0.0:
 		OneShotVfx.spawn(get_parent(), global_position + Vector2(0, -2), TEX_STEP_PUFF, 8, 2, 9, 20.0, _facing < 0, Vector2(0.8, 0.8))
 	_was_on_floor = on_floor_now
 
 
 func _update_visuals() -> void:
+	if _is_lying_down:
+		return
 	if health.is_invulnerable():
 		sprite.modulate.a = 0.45 if int(Time.get_ticks_msec() / 70) % 2 == 0 else 1.0
 	else:

@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/StoryNPC.gd" id="1_script"]
+
+[node name="StoryNPC" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -32)
+scale = Vector2(1.25, 1.25)
+
+[node name="HintLabel" type="Label" parent="."]
+offset_left = -12.0
+offset_top = -64.0
+offset_right = 12.0
+offset_bottom = -48.0
+theme_override_colors/font_color = Color(0.98, 0.9, 0.55, 1)
+theme_override_font_sizes/font_size = 11
+text = "..."
+horizontal_alignment = 1

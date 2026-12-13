@@ -66,3 +66,4 @@ fase_atual: Fase 1 (MVP)
 
 - [[02_Arquitetura_Godot]] — Arquitetura implementada, camadas de física, nós e sinais.
 - [[03_Roadmap_Fases]] — Checklist do que foi entregue e pendências de testes/próximas fases.
+- [[04_Lore_e_Narrativa]] — Enredo de Fantasia Sombria, motivações do vilão e diálogos da Fase 1.

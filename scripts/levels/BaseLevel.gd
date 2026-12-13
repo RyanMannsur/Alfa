@@ -1,6 +1,6 @@
 class_name BaseLevel
 extends Node2D
-## Estrutura base reutilizável para todas as fases (conecta Player, HUD, Touch, Meta e GameOver).
+## Estrutura base reutilizável para todas as fases (conecta Player, HUD, Touch, Diálogo, Meta e GameOver).
 
 @export var level_display_name: String = "FASE 1"
 
@@ -9,6 +9,7 @@ extends Node2D
 @onready var kill_zone: Area2D = $KillZone
 @onready var hud: CanvasLayer = $GameHUD
 @onready var touch_controls: CanvasLayer = $TouchControls
+@onready var dialogue_ui: CanvasLayer = $DialogueUI
 @onready var level_complete_ui: CanvasLayer = $LevelCompleteUI
 @onready var game_over_ui: CanvasLayer = $GameOverUI
 
@@ -33,6 +34,18 @@ func _ready() -> void:
 	game_over_ui.restart_requested.connect(_on_restart_requested)
 	game_over_ui.menu_requested.connect(_on_menu_requested)
 
+	_on_level_intro()
+
+
+func _on_level_intro() -> void:
+	## Ponto de extensão para cenas de abertura em fases específicas.
+	pass
+
+
+func _before_level_complete(on_finished: Callable) -> void:
+	## Ponto de extensão para diálogos de encerramento antes de exibir o resumo da fase.
+	on_finished.call()
+
 
 func _on_player_fell() -> void:
 	_fell_into_pit = true
@@ -55,6 +68,10 @@ func _on_goal_reached() -> void:
 	_level_finished = true
 	player.set_controls_locked(true)
 	touch_controls.set_controls_enabled(false)
+	_before_level_complete(_show_complete_screen)
+
+
+func _show_complete_screen() -> void:
 	AudioManager.play_level_complete()
 	get_tree().paused = true
 	level_complete_ui.show_complete(GameState.has_next_level())

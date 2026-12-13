@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/levels/BaseLevel.gd" id="1_base"]
 [ext_resource type="PackedScene" path="res://scenes/ui/GameHUD.tscn" id="2_hud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/TouchControls.tscn" id="3_touch"]
 [ext_resource type="PackedScene" path="res://scenes/ui/LevelCompleteUI.tscn" id="4_complete"]
 [ext_resource type="PackedScene" path="res://scenes/ui/GameOverUI.tscn" id="5_gameover"]
+[ext_resource type="PackedScene" path="res://scenes/ui/DialogueUI.tscn" id="6_dialogue"]
 
 [node name="BaseLevel" type="Node2D"]
 script = ExtResource("1_base")
@@ -12,6 +13,8 @@ script = ExtResource("1_base")
 [node name="GameHUD" parent="." instance=ExtResource("2_hud")]
 
 [node name="TouchControls" parent="." instance=ExtResource("3_touch")]
+
+[node name="DialogueUI" parent="." instance=ExtResource("6_dialogue")]
 
 [node name="LevelCompleteUI" parent="." instance=ExtResource("4_complete")]
 

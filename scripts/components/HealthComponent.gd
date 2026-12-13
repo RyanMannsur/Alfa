@@ -8,6 +8,7 @@ signal died
 
 @export var max_health: int = 3
 @export var invulnerability_time: float = 0.6
+@export var infinite_health: bool = false
 
 var current_health: int
 var _invulnerable: bool = false
@@ -40,6 +41,13 @@ func take_damage(amount: int, ignore_invulnerability: bool = false) -> bool:
 		return false
 	if _invulnerable and not ignore_invulnerability:
 		return false
+
+	if infinite_health:
+		if invulnerability_time > 0.0:
+			_invulnerable = true
+			_invuln_timer = invulnerability_time
+		damaged.emit(0)
+		return true
 
 	current_health = maxi(0, current_health - amount)
 	if invulnerability_time > 0.0 and current_health > 0:
