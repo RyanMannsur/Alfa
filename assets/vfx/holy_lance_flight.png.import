@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b46dedxrue0aj"
-path="res://.godot/imported/prisoner_walk.png-a28aac004732bebf144b138da1da72ec.ctex"
+uid="uid://ca5wu3a5ihmym"
+path="res://.godot/imported/holy_lance_flight.png-8a7d2ea418b8270312b4108406e80e03.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/boss/prisoner_walk.png"
-dest_files=["res://.godot/imported/prisoner_walk.png-a28aac004732bebf144b138da1da72ec.ctex"]
+source_file="res://assets/vfx/holy_lance_flight.png"
+dest_files=["res://.godot/imported/holy_lance_flight.png-8a7d2ea418b8270312b4108406e80e03.ctex"]
 
 [params]
 

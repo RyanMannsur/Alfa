@@ -16,7 +16,7 @@ status: implementado-fase-1
 > - **Autoloads:** `GameState` (`res://scripts/autoload/GameState.gd`) e `AudioManager` (`res://scripts/autoload/AudioManager.gd`)
 > - **Viewport / Janela:** `640×360` (janela `1280×720` no PC), `stretch/mode="canvas_items"`, `stretch/aspect="expand"`, `handheld/orientation=0` (landscape)
 > - **Renderização:** `renderer/rendering_method="mobile"`, `default_texture_filter=0` (**Nearest**)
-> - **Inputs (`[input]`):** `move_left` (`A`/`Left`), `move_right` (`D`/`Right`), `jump` (`Space`/`W`/`Up`), `attack` (`J`/`Z`/`F`) + `emulate_touch_from_mouse=true`
+> - **Inputs (`[input]`):** `move_left` (`A`/`Left`), `move_right` (`D`/`Right`), `jump` (`Space`/`W`/`Up`), `attack` (`J`/`Z`/`F`), `shield` (`K`/`Q`), `ranged_attack` (`L`/`E`) + `emulate_touch_from_mouse=true`
 > - **Physics Layers 2D:** `1: world`, `2: player`, `3: enemies`, `4: player_attack`, `5: enemy_attack`, `6: triggers`
 
 ---
@@ -88,7 +88,9 @@ res://
   - `BaseLevel.gd` centraliza a conexão por sinais entre `Player`, `LevelGoal`, `KillZone`, `GameHUD`, `TouchControls`, `LevelCompleteUI` e `GameOverUI`.
   - Para criar a Fase 2 no futuro, basta instanciar/herdar `BaseLevel.tscn` e cadastrar `"res://scenes/levels/Level_02.tscn"` no array `LEVELS` de `GameState.gd`. Quando `LEVELS` tiver mais de uma fase, `LevelCompleteUI` exibirá automaticamente o botão **Próxima Fase**.
 - **`HealthComponent`:**
-  - Reutilizado por `Player`, `EnemyPatrol` e `EnemyChaser`, isolando lógica de HP, i-frames e morte via sinais (`health_changed`, `damaged`, `died`).
+  - Reutilizado por `Player`, `EnemyPatrol`, `EnemyChaser` e `PrisonerBoss`, isolando lógica de HP, i-frames, cura (`heal`) e morte via sinais (`health_changed`, `damaged`, `died`).
+  - Com o escudo ativo (`_shield_timer > 0`), `Player.apply_damage` ignora o golpe. Queda em abismo continua letal.
+  - Qualquer dano que entra num corpo do grupo `boss` devolve 1 de vida à protagonista (`grant_life_on_hit`). Inimigos comuns não. A regra fica só no rótulo da barra do boss.
   - **Regra de commit:** `infinite_health` em `Player.tscn` deve sempre estar `false` antes de qualquer commit/push.
 - **`SpriteSheetHelper` & `StringstarMapBuilder`:**
   - Evitam `.tscn`/`.tres` gigantes ou dados binários frágeis de `TileMapLayer`, mantendo os arquivos de cena curtos, legíveis e leves.

@@ -100,13 +100,6 @@ theme_override_font_sizes/font_size = 32
 text = "OLYRA"
 horizontal_alignment = 1
 
-[node name="SubtitleLabel" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.75, 0.82, 0.95, 1)
-theme_override_font_sizes/font_size = 11
-text = "Plataforma 2D • Fases 1 a 3 + Duelo Final"
-horizontal_alignment = 1
-
 [node name="PlayButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(180, 48)
@@ -123,5 +116,5 @@ text = "JOGAR"
 layout_mode = 2
 theme_override_colors/font_color = Color(0.68, 0.74, 0.86, 1)
 theme_override_font_sizes/font_size = 9
-text = "Mobile: Botões na tela | PC: A/D, Espaço, J"
+text = "Mobile: botões na tela | PC: A/D mover · Espaço pular · J ataque · K escudo · L lança"
 horizontal_alignment = 1

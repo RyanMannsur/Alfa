@@ -57,10 +57,10 @@ func _physics_process(delta: float) -> void:
 	_update_animation()
 
 
-func take_hit(damage: int, attacker_x: float) -> void:
-	## Recebe ataque da protagonista com recuo e efeito de impacto.
+func take_hit(damage: int, attacker_x: float) -> bool:
+	## Recebe ataque da protagonista com recuo e efeito de impacto. Retorna true se o dano entrou.
 	if _is_dying:
-		return
+		return false
 	if health.take_damage(damage, true):
 		var push_dir: float = signf(global_position.x - attacker_x)
 		if push_dir == 0.0:
@@ -70,6 +70,21 @@ func take_hit(damage: int, attacker_x: float) -> void:
 		_on_interrupted_by_hit()
 		AudioManager.play_sfx(&"enemy_hit")
 		OneShotVfx.spawn(get_parent(), global_position + Vector2(0, -14), TEX_HIT_SPARK, 8, 1, 8, 22.0, push_dir < 0.0, Vector2(0.7, 0.7))
+		grant_life_on_hit()
+		return true
+	return false
+
+
+func grant_life_on_hit() -> void:
+	## Qualquer dano que entra num boss devolve 1 de vida à protagonista.
+	if not is_in_group(&"boss"):
+		return
+	var player := find_player()
+	if player == null:
+		return
+	var life := player.get_node_or_null("HealthComponent") as HealthComponent
+	if life != null:
+		life.heal(1)
 
 
 func stomp_kill(player: Node2D) -> void:

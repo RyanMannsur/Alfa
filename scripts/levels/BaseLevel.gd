@@ -22,6 +22,7 @@ func _ready() -> void:
 	hud.set_level_name(level_display_name)
 	player.health_changed.connect(hud.update_health)
 	player.died.connect(_on_player_died)
+	player.power_cooldown_updated.connect(touch_controls.update_power_states)
 	hud.update_health(player.health.current_health, player.health.max_health)
 
 	level_goal.goal_reached.connect(_on_goal_reached)

@@ -24,12 +24,12 @@ func _on_level_intro() -> void:
 		{
 			"speaker": "Malakor",
 			"color": COLOR_VILLAIN,
-			"text": "Você já foi poderosa, Olyra, mas o longo sono te enfraqueceu. Este Altar agora é meu!",
+			"text": "Sem o disfarce de viajante, veja minha forma real! Você dormiu por séculos, Olyra — este Altar agora é meu!",
 		},
 		{
 			"speaker": "Olyra",
 			"color": COLOR_PLAYER,
-			"text": "Mesmo depois de séculos, minha lâmina ainda carrega o selo. Você não vai sair daqui, Malakor!",
+			"text": "Quando lembrei do meu nome, meus poderes também voltaram! Com a Lança de Luz e o Escudo do Selo, você não vai sair daqui, Malakor!",
 		},
 	]
 	dialogue_ui.start_dialogue(intro_lines)
@@ -39,7 +39,9 @@ func _on_level_intro() -> void:
 
 	hud.show_boss_bar("MALAKOR", boss.health.current_health, boss.health.max_health)
 	boss.activate_boss()
+	player.unlock_seal_powers()
 	player.set_controls_locked(false)
+	touch_controls.set_special_powers_visible(true)
 	touch_controls.set_controls_enabled(true)
 
 
@@ -61,12 +63,12 @@ func _on_boss_defeated() -> void:
 		{
 			"speaker": "Malakor",
 			"color": COLOR_VILLAIN,
-			"text": "Não... Você ainda tem força para me selar... Mas eu sou apenas um dos Cinco... Os outros já sentiram os Faróis caírem...",
+			"text": "Não... Mesmo depois de séculos, a luz do selo ainda queima... Mas eu sou apenas um dos Cinco... Os outros já sentiram os Faróis caírem...",
 		},
 		{
 			"speaker": "Olyra",
 			"color": COLOR_PLAYER,
-			"text": "Se eu dormi por tanto tempo... o que aconteceu lá fora? Preciso descobrir quem me colocou para dormir — antes que os outros quatro se libertem.",
+			"text": "Se eu dormi por tanto tempo... o que aconteceu lá fora? Preciso descobrir quem me colocou para dormir — antes que os outros quatro despertem.",
 		},
 	]
 	dialogue_ui.start_dialogue(victory_lines)

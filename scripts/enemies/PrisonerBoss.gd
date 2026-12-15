@@ -4,9 +4,12 @@ extends EnemyBase
 signal boss_health_changed(current: int, max_hp: int)
 signal boss_defeated
 
-const TEX_IDLE := preload("res://assets/sprites/boss/prisoner_idle.png")
-const TEX_WALK := preload("res://assets/sprites/boss/prisoner_walk.png")
-const TEX_DASH := preload("res://assets/sprites/boss/prisoner_dash.png")
+const TEX_IDLE := preload("res://assets/sprites/boss/malakor_idle.png")
+const TEX_WALK := preload("res://assets/sprites/boss/malakor_run.png")
+const TEX_ATTACK1 := preload("res://assets/sprites/boss/malakor_attack1.png")
+const TEX_ATTACK2 := preload("res://assets/sprites/boss/malakor_attack2.png")
+const TEX_HURT := preload("res://assets/sprites/boss/malakor_hurt.png")
+const TEX_DEATH := preload("res://assets/sprites/boss/malakor_death.png")
 const TEX_TELEPORT := preload("res://assets/vfx/teleport_in.png")
 const TEX_BURST := preload("res://assets/vfx/shadow_burst.png")
 const SCENE_BOLT := preload("res://scenes/enemies/BossBolt.tscn")
@@ -38,6 +41,7 @@ var _teleport_target_x: float = 624.0
 
 func _ready() -> void:
 	stomp_vulnerable = false
+	add_to_group(&"boss")
 	super._ready()
 	set_facing(-1)
 	health.health_changed.connect(func(c: int, m: int) -> void: boss_health_changed.emit(c, m))
@@ -51,16 +55,19 @@ func activate_boss() -> void:
 
 func _setup_animations() -> void:
 	var frames := SpriteFrames.new()
-	SpriteSheetHelper.add_strip_animation(frames, &"idle", TEX_IDLE, 6, 1, 6, 8.0, true)
-	SpriteSheetHelper.add_strip_animation(frames, &"walk", TEX_WALK, 6, 1, 6, 10.0, true)
-	SpriteSheetHelper.add_strip_animation(frames, &"dash", TEX_DASH, 5, 1, 5, 14.0, true)
+	SpriteSheetHelper.add_strip_animation(frames, &"idle", TEX_IDLE, 8, 1, 8, 10.0, true)
+	SpriteSheetHelper.add_strip_animation(frames, &"walk", TEX_WALK, 8, 1, 8, 12.0, true)
+	SpriteSheetHelper.add_strip_animation(frames, &"attack1", TEX_ATTACK1, 8, 1, 8, 14.0, false)
+	SpriteSheetHelper.add_strip_animation(frames, &"attack2", TEX_ATTACK2, 8, 1, 8, 14.0, false)
+	SpriteSheetHelper.add_strip_animation(frames, &"hurt", TEX_HURT, 3, 1, 3, 12.0, false)
+	SpriteSheetHelper.add_strip_animation(frames, &"death", TEX_DEATH, 7, 1, 7, 10.0, false)
 	sprite.sprite_frames = frames
 
 
-func take_hit(damage: int, attacker_x: float) -> void:
+func take_hit(damage: int, attacker_x: float) -> bool:
 	## Sobrescreve recuo padrão para evitar stun-lock do Boss durante ataques.
 	if _is_dying or _boss_state == BossState.WAIT_INTRO or _boss_state == BossState.TELEPORT_OUT:
-		return
+		return false
 	if health.take_damage(damage, false):
 		var push_dir: float = signf(global_position.x - attacker_x)
 		if push_dir == 0.0:
@@ -71,6 +78,9 @@ func take_hit(damage: int, attacker_x: float) -> void:
 		OneShotVfx.spawn(get_parent(), global_position + Vector2(0, -24), TEX_HIT_SPARK, 8, 1, 8, 22.0, push_dir < 0.0, Vector2(0.85, 0.85))
 		if not _enraged and health.current_health > 0 and health.current_health <= int(health.max_health / 2):
 			_enter_enraged_phase()
+		grant_life_on_hit()
+		return true
+	return false
 
 
 func _enter_enraged_phase() -> void:
@@ -240,8 +250,13 @@ func _update_animation() -> void:
 		sprite.modulate = base_mod
 
 	if _boss_state == BossState.DASH or _boss_state == BossState.DASH_WINDUP:
-		if sprite.animation != &"dash":
-			sprite.play(&"dash")
+		if sprite.animation != &"attack2":
+			sprite.play(&"attack2")
+		return
+
+	if _boss_state == BossState.CAST_WINDUP or _boss_state == BossState.CAST_BOLTS:
+		if sprite.animation != &"attack1":
+			sprite.play(&"attack1")
 		return
 
 	if absf(velocity.x) > 8.0:
@@ -263,11 +278,14 @@ func _on_died() -> void:
 	_is_dying = true
 	velocity = Vector2.ZERO
 	sprite.visible = true
+	sprite.modulate = Color.WHITE
 	body_shape.set_deferred(&"disabled", true)
 	damage_area.set_deferred(&"monitoring", false)
 	OneShotVfx.spawn(get_parent(), global_position + Vector2(0, -28), TEX_BURST, 8, 2, 14, 18.0, false, Vector2(1.25, 1.25))
+	sprite.play(&"death")
 	boss_defeated.emit()
 
 	var tween := create_tween()
-	tween.tween_property(sprite, "modulate:a", 0.0, 0.75)
+	tween.tween_interval(0.70)
+	tween.tween_property(sprite, "modulate:a", 0.0, 0.35)
 	tween.finished.connect(queue_free)

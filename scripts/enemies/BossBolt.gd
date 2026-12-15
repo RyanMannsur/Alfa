@@ -14,6 +14,7 @@ var direction: Vector2 = Vector2.RIGHT
 
 
 func _ready() -> void:
+	add_to_group(&"enemy_projectiles")
 	var frames := SpriteFrames.new()
 	SpriteSheetHelper.add_strip_animation(frames, &"fly", TEX_BOLT, 8, 3, 19, 24.0, true)
 	sprite.sprite_frames = frames
@@ -37,6 +38,11 @@ func _on_body_entered(body: Node2D) -> void:
 	elif body is TileMapLayer or body is StaticBody2D:
 		_spawn_impact()
 		queue_free()
+
+
+func block_by_shield() -> void:
+	_spawn_impact()
+	queue_free()
 
 
 func _spawn_impact() -> void:

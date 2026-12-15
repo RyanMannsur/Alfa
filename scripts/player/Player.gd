@@ -4,6 +4,7 @@ extends CharacterBody2D
 signal health_changed(current: int, max_health: int)
 signal died
 signal stood_up
+signal power_cooldown_updated(shield_ready: bool, ranged_ready: bool)
 
 const TEX_IDLE := preload("res://assets/sprites/player/idle.png")
 const TEX_WALK := preload("res://assets/sprites/player/walk.png")
@@ -11,6 +12,8 @@ const TEX_FROM_IDLE := preload("res://assets/sprites/player/from_idle.png")
 const TEX_SLASH := preload("res://assets/vfx/dagger_slash.png")
 const TEX_JUMP_RING := preload("res://assets/vfx/double_jump_ring.png")
 const TEX_STEP_PUFF := preload("res://assets/vfx/footstep_puff.png")
+const TEX_SHIELD := preload("res://assets/vfx/shield_bubble.png")
+const SCENE_OLYRA_BOLT := preload("res://scenes/player/OlyraBolt.tscn")
 
 @export_group("Movimento")
 @export var move_speed: float = 155.0
@@ -30,18 +33,34 @@ const TEX_STEP_PUFF := preload("res://assets/vfx/footstep_puff.png")
 @export var attack_duration: float = 0.22
 @export var attack_cooldown: float = 0.30
 
+@export_group("Poderes do Selo")
+@export var shield_unlocked: bool = false
+@export var ranged_unlocked: bool = false
+@export var shield_duration: float = 1.6
+@export var shield_cooldown: float = 3.2
+@export var ranged_damage: int = 1
+@export var ranged_cooldown: float = 0.80
+
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var health: HealthComponent = $HealthComponent
 @onready var attack_pivot: Node2D = $AttackPivot
 @onready var attack_hitbox: Area2D = $AttackPivot/AttackHitbox
 @onready var attack_shape: CollisionShape2D = $AttackPivot/AttackHitbox/CollisionShape2D
 @onready var slash_vfx: AnimatedSprite2D = $AttackPivot/SlashVfx
+@onready var shield_vfx: AnimatedSprite2D = $ShieldBubble
+@onready var shield_area: Area2D = $ShieldBlockArea
 
 var _facing: int = 1
 var _coyote_timer: float = 0.0
 var _jump_buffer_timer: float = 0.0
 var _attack_timer: float = 0.0
 var _attack_cooldown_timer: float = 0.0
+var _shield_timer: float = 0.0
+var _shield_cooldown_timer: float = 0.0
+var _shield_block_sfx_timer: float = 0.0
+var _ranged_cooldown_timer: float = 0.0
+var _was_shield_ready: bool = true
+var _was_ranged_ready: bool = true
 var _is_attacking: bool = false
 var _controls_locked: bool = false
 var _is_lying_down: bool = false
@@ -62,6 +81,9 @@ func _ready() -> void:
 	slash_vfx.visible = false
 	slash_vfx.animation_finished.connect(_on_slash_finished)
 	attack_hitbox.body_entered.connect(_on_attack_hitbox_body_entered)
+	shield_vfx.visible = false
+	shield_area.monitoring = false
+	shield_area.area_entered.connect(_on_shield_area_entered)
 
 	health.health_changed.connect(func(c: int, m: int) -> void: health_changed.emit(c, m))
 	health.damaged.connect(_on_damaged)
@@ -80,6 +102,8 @@ func _physics_process(delta: float) -> void:
 		_handle_movement(delta)
 		_handle_jump()
 		_handle_attack()
+		_handle_ranged_attack()
+		_handle_shield()
 	else:
 		velocity.x = move_toward(velocity.x, 0.0, friction * delta)
 
@@ -91,6 +115,11 @@ func _physics_process(delta: float) -> void:
 func apply_damage(amount: int, knockback_from_x: float) -> void:
 	## Chamado por inimigos ou perigos quando atingem a protagonista.
 	if _controls_locked or health.is_dead():
+		return
+	if _shield_timer > 0.0:
+		if _shield_block_sfx_timer <= 0.0:
+			AudioManager.play_sfx(&"shield", true)
+			_shield_block_sfx_timer = 0.35
 		return
 	if health.take_damage(amount):
 		_stomp_blocked_until_land = true
@@ -180,6 +209,10 @@ func _setup_animations() -> void:
 	SpriteSheetHelper.add_strip_animation(slash_frames, &"slash", TEX_SLASH, 7, 1, 7, 28.0, false)
 	slash_vfx.sprite_frames = slash_frames
 
+	var shield_frames := SpriteFrames.new()
+	SpriteSheetHelper.add_strip_animation(shield_frames, &"active", TEX_SHIELD, 8, 2, 16, 20.0, true)
+	shield_vfx.sprite_frames = shield_frames
+
 
 func _update_timers(delta: float) -> void:
 	if is_on_floor():
@@ -199,6 +232,28 @@ func _update_timers(delta: float) -> void:
 		_attack_timer -= delta
 		if _attack_timer <= 0.0:
 			_end_attack()
+
+	if _shield_block_sfx_timer > 0.0:
+		_shield_block_sfx_timer = maxf(0.0, _shield_block_sfx_timer - delta)
+
+	if _shield_timer > 0.0:
+		_shield_timer -= delta
+		for area in shield_area.get_overlapping_areas():
+			_intercept_projectile(area)
+		if _shield_timer <= 0.0:
+			_end_shield()
+
+	if _shield_cooldown_timer > 0.0:
+		_shield_cooldown_timer = maxf(0.0, _shield_cooldown_timer - delta)
+	if _ranged_cooldown_timer > 0.0:
+		_ranged_cooldown_timer = maxf(0.0, _ranged_cooldown_timer - delta)
+
+	var shield_ready_now: bool = (_shield_cooldown_timer <= 0.0 and _shield_timer <= 0.0)
+	var ranged_ready_now: bool = (_ranged_cooldown_timer <= 0.0)
+	if shield_ready_now != _was_shield_ready or ranged_ready_now != _was_ranged_ready:
+		_was_shield_ready = shield_ready_now
+		_was_ranged_ready = ranged_ready_now
+		power_cooldown_updated.emit(shield_ready_now, ranged_ready_now)
 
 
 func _apply_gravity(delta: float) -> void:
@@ -250,6 +305,65 @@ func _handle_attack() -> void:
 func _end_attack() -> void:
 	_is_attacking = false
 	attack_shape.disabled = true
+
+
+func unlock_seal_powers() -> void:
+	## Desbloqueia o escudo e a lança de luz de Olyra (usados no Duelo Final).
+	shield_unlocked = true
+	ranged_unlocked = true
+	power_cooldown_updated.emit(true, true)
+
+
+func _handle_ranged_attack() -> void:
+	if not ranged_unlocked or not Input.is_action_just_pressed(&"ranged_attack"):
+		return
+	if _ranged_cooldown_timer > 0.0 or get_parent() == null:
+		return
+
+	_ranged_cooldown_timer = ranged_cooldown
+	var bolt: Area2D = SCENE_OLYRA_BOLT.instantiate()
+	bolt.global_position = global_position + Vector2(float(_facing) * 18.0, -20.0)
+	bolt.direction = Vector2(float(_facing), 0.0)
+	bolt.damage = ranged_damage
+	get_parent().add_child(bolt)
+	AudioManager.play_sfx(&"holy_bolt")
+
+
+func _handle_shield() -> void:
+	if not shield_unlocked or not Input.is_action_just_pressed(&"shield"):
+		return
+	if _shield_timer > 0.0 or _shield_cooldown_timer > 0.0:
+		return
+
+	_shield_timer = shield_duration
+	_shield_cooldown_timer = shield_duration + shield_cooldown
+	shield_vfx.visible = true
+	shield_vfx.play(&"active")
+	shield_area.monitoring = true
+	AudioManager.play_sfx(&"shield", false)
+
+
+func _end_shield() -> void:
+	_shield_timer = 0.0
+	shield_vfx.visible = false
+	shield_vfx.stop()
+	shield_area.set_deferred(&"monitoring", false)
+
+
+func _on_shield_area_entered(area: Area2D) -> void:
+	if _shield_timer > 0.0:
+		_intercept_projectile(area)
+
+
+func _intercept_projectile(area: Area2D) -> void:
+	if area == null or not is_instance_valid(area):
+		return
+	if area.is_in_group(&"enemy_projectiles"):
+		if area.has_method(&"block_by_shield"):
+			area.block_by_shield()
+		else:
+			area.queue_free()
+		AudioManager.play_sfx(&"shield", true)
 
 
 func _on_slash_finished() -> void:

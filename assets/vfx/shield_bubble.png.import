@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://catx8ylymffv0"
-path="res://.godot/imported/prisoner_idle.png-b174d34e2ec09f992bbaa3c74f048033.ctex"
+uid="uid://vcpu06hmpfnu"
+path="res://.godot/imported/shield_bubble.png-408ba8ade654d5f4cd6a18c081e5e385.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/boss/prisoner_idle.png"
-dest_files=["res://.godot/imported/prisoner_idle.png-b174d34e2ec09f992bbaa3c74f048033.ctex"]
+source_file="res://assets/vfx/shield_bubble.png"
+dest_files=["res://.godot/imported/shield_bubble.png-408ba8ade654d5f4cd6a18c081e5e385.ctex"]
 
 [params]
 

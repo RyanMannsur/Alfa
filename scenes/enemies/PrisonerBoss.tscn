@@ -4,10 +4,10 @@
 [ext_resource type="Script" path="res://scripts/components/HealthComponent.gd" id="2_health"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
-size = Vector2(28, 44)
+size = Vector2(26, 48)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dmg"]
-size = Vector2(26, 38)
+size = Vector2(26, 42)
 
 [node name="PrisonerBoss" type="CharacterBody2D"]
 collision_layer = 4
@@ -16,16 +16,16 @@ script = ExtResource("1_script")
 stomp_vulnerable = false
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-position = Vector2(0, -32)
-scale = Vector2(1.15, 1.15)
+position = Vector2(0, -38)
+scale = Vector2(0.9, 0.9)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -22)
+position = Vector2(0, -24)
 shape = SubResource("RectangleShape2D_body")
 
 [node name="HealthComponent" type="Node" parent="."]
 script = ExtResource("2_health")
-max_health = 12
+max_health = 16
 invulnerability_time = 0.22
 
 [node name="DamageArea" type="Area2D" parent="."]
@@ -35,7 +35,7 @@ monitoring = true
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea"]
-position = Vector2(0, -20)
+position = Vector2(0, -21)
 shape = SubResource("RectangleShape2D_dmg")
 
 [node name="LedgeRay" type="RayCast2D" parent="."]

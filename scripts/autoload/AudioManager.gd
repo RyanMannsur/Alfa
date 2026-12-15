@@ -14,6 +14,8 @@ const SFX_STREAMS: Dictionary = {
 	&"enemy_hit": preload("res://assets/audio/sfx_enemy_hit.wav"),
 	&"enemy_attack": preload("res://assets/audio/sfx_enemy_attack.wav"),
 	&"player_hurt": preload("res://assets/audio/sfx_player_hurt.wav"),
+	&"shield": preload("res://assets/audio/sfx_shield.wav"),
+	&"holy_bolt": preload("res://assets/audio/sfx_holy_bolt.wav"),
 	&"game_start": preload("res://assets/audio/sfx_game_start.wav"),
 	&"level_complete": preload("res://assets/audio/sfx_level_complete.wav"),
 	&"game_over": preload("res://assets/audio/sfx_game_over.wav"),

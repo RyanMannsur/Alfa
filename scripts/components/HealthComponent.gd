@@ -63,6 +63,17 @@ func take_damage(amount: int, ignore_invulnerability: bool = false) -> bool:
 	return true
 
 
+func heal(amount: int) -> void:
+	## Recupera vida até o máximo. Não faz nada se a entidade já estiver morta ou cheia.
+	if amount <= 0 or is_dead():
+		return
+	var next_health: int = mini(max_health, current_health + amount)
+	if next_health == current_health:
+		return
+	current_health = next_health
+	health_changed.emit(current_health, max_health)
+
+
 func kill() -> void:
 	## Mata a entidade imediatamente (ex.: queda em abismo).
 	if is_dead():

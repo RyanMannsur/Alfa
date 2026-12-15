@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dvx6fg5uera15"
-path="res://.godot/imported/prisoner_dash.png-3163f710d5e96849e968be580d072982.ctex"
+uid="uid://brcg0tkvid2ls"
+path="res://.godot/imported/malakor_idle.png-e134ea66c3ee1800c3b4db6aa065e92d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/boss/prisoner_dash.png"
-dest_files=["res://.godot/imported/prisoner_dash.png-3163f710d5e96849e968be580d072982.ctex"]
+source_file="res://assets/sprites/boss/malakor_idle.png"
+dest_files=["res://.godot/imported/malakor_idle.png-e134ea66c3ee1800c3b4db6aa065e92d.ctex"]
 
 [params]
 

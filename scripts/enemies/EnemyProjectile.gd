@@ -13,6 +13,7 @@ var direction: Vector2 = Vector2.RIGHT
 
 
 func _ready() -> void:
+	add_to_group(&"enemy_projectiles")
 	sprite.texture = _create_orb_texture()
 	body_entered.connect(_on_body_entered)
 
@@ -33,6 +34,11 @@ func _on_body_entered(body: Node2D) -> void:
 	elif body is TileMapLayer or body is StaticBody2D:
 		_spawn_impact()
 		queue_free()
+
+
+func block_by_shield() -> void:
+	_spawn_impact()
+	queue_free()
 
 
 func _spawn_impact() -> void:

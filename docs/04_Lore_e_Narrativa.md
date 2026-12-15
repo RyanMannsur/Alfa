@@ -35,7 +35,7 @@ status: historia-arco-1-completo
 | **Fase 1 (Implementada)** | *Campos Estrelados* (`Stringstar Fields`) | **Viajante Encapuzado** (`StoryNPC`) | Desperta de um longo sono sem memória; o Viajante se passa por outro preso e aponta os Faróis como alívio para a marca. |
 | **Fase 2 (Implementada)** | *As Ruínas Esquecidas* (`Final`) | **Disfarce do Vilão** (`StoryNPC` no portal) | Reconhece o símbolo de sua adaga nas estátuas antigas e nota a fúria dos guardiões perto dos portais. |
 | **Fase 3 (Implementada)** | *Cavernas do Abismo* (`PixelFantasy_Caves_1.0`) | **Malakor** (`StoryNPC` no 3º portal) | Ao ver seu nome no 3º Farol, Olyra lembra que selou a prisão; **Malakor** (1º dos Cinco) revela que ela dormiu por séculos. |
-| **Fase 4 — Duelo Final (Implementada)** | *Câmara do Altar* | **Boss: Malakor** (`PrisonerBoss`) | Duelo direto contra Malakor; ao ser selado, ele revela que outros quatro prisioneiros já sentiram os Faróis caírem, deixando o mistério do sono aberto. |
+| **Fase 4 — Duelo Final (Implementada)** | *Câmara do Altar* | **Boss: Malakor** (`PrisonerBoss`) | Duelo direto contra Malakor. O Escudo do Selo a deixa imune enquanto brilha. Qualquer dano num prisioneiro (grupo `boss`) devolve 1 de vida; a regra fica na barra do boss, fora dos diálogos. Ao ser selado, Malakor revela que outros quatro já sentiram os Faróis caírem. |
 
 ---
 

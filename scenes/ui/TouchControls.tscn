@@ -62,17 +62,45 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -144.0
-offset_top = -80.0
+offset_left = -150.0
+offset_top = -134.0
 offset_right = -14.0
 offset_bottom = -12.0
 grow_horizontal = 0
 grow_vertical = 0
 mouse_filter = 2
 
+[node name="RangedButton" type="TouchScreenButton" parent="Root/ActionPad"]
+unique_name_in_owner = true
+visible = false
+position = Vector2(10, 4)
+action = "ranged_attack"
+
+[node name="Label" type="Label" parent="Root/ActionPad/RangedButton"]
+offset_right = 44.0
+offset_bottom = 44.0
+theme_override_font_sizes/font_size = 10
+text = "LUZ"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ShieldButton" type="TouchScreenButton" parent="Root/ActionPad"]
+unique_name_in_owner = true
+visible = false
+position = Vector2(74, 0)
+action = "shield"
+
+[node name="Label" type="Label" parent="Root/ActionPad/ShieldButton"]
+offset_right = 44.0
+offset_bottom = 44.0
+theme_override_font_sizes/font_size = 10
+text = "ESC"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="AttackButton" type="TouchScreenButton" parent="Root/ActionPad"]
 unique_name_in_owner = true
-position = Vector2(4, 10)
+position = Vector2(6, 62)
 action = "attack"
 
 [node name="Label" type="Label" parent="Root/ActionPad/AttackButton"]
@@ -85,7 +113,7 @@ vertical_alignment = 1
 
 [node name="JumpButton" type="TouchScreenButton" parent="Root/ActionPad"]
 unique_name_in_owner = true
-position = Vector2(68, 4)
+position = Vector2(70, 56)
 action = "jump"
 
 [node name="Label" type="Label" parent="Root/ActionPad/JumpButton"]

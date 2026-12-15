@@ -39,6 +39,7 @@ status: jogo-completo-implementado
 - [x] **Fase 2 (`Level_02.tscn`):** Importados apenas os insumos necessários do pacote `Final` (`res://assets/tilesets/forgotten_ruins/`), criadas plataformas móveis (`MovingPlatform`) e que caem (`FallingPlatform`), sintetizada a trilha `bgm_level2.wav` e cadastrada a cena em `GameState.LEVELS`.
 - [x] **Fase 3 (`Level_03.tscn`):** Importados apenas os insumos necessários de `PixelFantasy_Caves_1.0` (`res://assets/tilesets/abyss_caves/`), criadas armadilhas (`SpikeTrap`, `FallingStalactite`), sintetizada a trilha `bgm_level3.wav` e cadastrada a cena em `GameState.LEVELS`.
 - [x] **Fase 4 — Duelo Final (`Level_04.tscn`):** Arena dedicada (`AltarMapBuilder`) com o Boss **Malakor** (`PrisonerBoss`, `BossBolt`, `BossShadowSpike`), barra de vida no `GameHUD`, trilha `bgm_boss.wav` e encerramento aberto para os outros quatro prisioneiros em `GameState.LEVELS`.
+- [x] **Duelo — escudo e cura:** Escudo ativo anula dano de combate. Qualquer dano em quem está no grupo `boss` devolve 1 de vida. A regra aparece só no rótulo da barra do boss. O menu mostra o nome e as teclas. `JOGAR` começa na Fase 1.
 
 ---
 
@@ -54,3 +55,4 @@ status: jogo-completo-implementado
   - **Sistema de Áudio Completo (`AudioManager.gd`):** Sintetizadas 2 trilhas sonoras em loop (`bgm_menu.wav`, `bgm_level1.wav`) e 9 efeitos sonoros (`game_start`, `jump`, `attack`, `stomp`, `enemy_hit`, `enemy_attack`, `player_hurt`, `level_complete`, `game_over`), mantendo `res://assets/` em **1.364,06 KB**.
   - **Narrativa da Fase 1 (`04_Lore_e_Narrativa.md`):** Criada `DialogueUI.tscn`, `StoryNPC.tscn` (`hooded_guide_idle.png`, `4,73 KB`), abertura com a protagonista deitada levantando do chão (`set_lying_down` / `stand_up`) e encontro de suspense com o **Viajante Encapuzado** no portal final.
   - **Identidade Oficial (`Olyra`):** Atualizado `project.godot` e `MainMenu.tscn` para **OLYRA** e ocultado o nome da protagonista como `???` nos diálogos da Fase 1 até a revelação na história.
+- **15/12/2026 (Ajuste do Duelo):** Escudo imune a dano de combate. Qualquer dano no grupo `boss` devolve 1 de vida; o aviso fica só na barra do boss. O menu mostra o nome e as teclas J/K/L. `JOGAR` volta a abrir a campanha pela Fase 1.
