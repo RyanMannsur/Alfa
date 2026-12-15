@@ -71,10 +71,10 @@ func _on_goal_reached() -> void:
 	_before_level_complete(_show_complete_screen)
 
 
-func _show_complete_screen() -> void:
+func _show_complete_screen(custom_title: String = "", custom_subtitle: String = "") -> void:
 	AudioManager.play_level_complete()
 	get_tree().paused = true
-	level_complete_ui.show_complete(GameState.has_next_level())
+	level_complete_ui.show_complete(GameState.has_next_level(), custom_title, custom_subtitle)
 
 
 func _on_restart_requested() -> void:

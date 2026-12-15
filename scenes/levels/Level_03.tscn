@@ -1,0 +1,243 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/BaseLevel.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/levels/CaveMapBuilder.gd" id="2_map"]
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/EnemyPatrol.tscn" id="4_patrol"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/EnemyChaser.tscn" id="5_chaser"]
+[ext_resource type="PackedScene" path="res://scenes/objects/LevelGoal.tscn" id="6_goal"]
+[ext_resource type="PackedScene" path="res://scenes/objects/KillZone.tscn" id="7_kill"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/abyss_caves/background_1.png" id="8_bg1"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/abyss_caves/background_2.png" id="9_bg2"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/abyss_caves/background_3.png" id="10_bg3"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/abyss_caves/background_4.png" id="11_bg4"]
+[ext_resource type="Script" path="res://scripts/levels/Level_03.gd" id="12_level03"]
+[ext_resource type="PackedScene" path="res://scenes/objects/StoryNPC.tscn" id="13_npc"]
+[ext_resource type="PackedScene" path="res://scenes/objects/MovingPlatform.tscn" id="14_moving"]
+[ext_resource type="PackedScene" path="res://scenes/objects/FallingPlatform.tscn" id="15_falling"]
+[ext_resource type="PackedScene" path="res://scenes/objects/SpikeTrap.tscn" id="16_spike"]
+[ext_resource type="PackedScene" path="res://scenes/objects/FallingStalactite.tscn" id="17_stalactite"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(32, 600)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_long_kill"]
+size = Vector2(8000, 80)
+
+[node name="Level_03" instance=ExtResource("1_base")]
+script = ExtResource("12_level03")
+level_display_name = "FASE 3 • CAVERNAS DO ABISMO"
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="DeepBgLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.05, 0)
+motion_mirroring = Vector2(960, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/DeepBgLayer"]
+position = Vector2(0, -104)
+texture = ExtResource("8_bg1")
+centered = false
+
+[node name="GlowMistLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.12, 0)
+motion_mirroring = Vector2(960, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/GlowMistLayer"]
+position = Vector2(0, -104)
+texture = ExtResource("9_bg2")
+centered = false
+
+[node name="FarRockLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.24, 0)
+motion_mirroring = Vector2(960, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/FarRockLayer"]
+position = Vector2(0, -104)
+texture = ExtResource("10_bg3")
+centered = false
+
+[node name="LakeCaveLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.4, 0)
+motion_mirroring = Vector2(960, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/LakeCaveLayer"]
+position = Vector2(0, -104)
+texture = ExtResource("11_bg4")
+centered = false
+
+[node name="Decorations" type="Node2D" parent="."]
+z_index = -2
+
+[node name="DecorMap" type="TileMapLayer" parent="."]
+z_index = -1
+
+[node name="LevelMap" type="TileMapLayer" parent="."]
+script = ExtResource("2_map")
+
+[node name="Platforms" type="Node2D" parent="."]
+
+[node name="MovingPlatform1" parent="Platforms" instance=ExtResource("14_moving")]
+position = Vector2(1312, 304)
+move_offset = Vector2(96, 0)
+travel_time = 2.0
+pause_time = 0.4
+
+[node name="FallingPlatform1" parent="Platforms" instance=ExtResource("15_falling")]
+position = Vector2(1608, 288)
+
+[node name="FallingPlatform2" parent="Platforms" instance=ExtResource("15_falling")]
+position = Vector2(1688, 288)
+
+[node name="MovingPlatform2" parent="Platforms" instance=ExtResource("14_moving")]
+position = Vector2(2672, 304)
+move_offset = Vector2(0, -48)
+travel_time = 1.8
+pause_time = 0.45
+
+[node name="FallingPlatform3" parent="Platforms" instance=ExtResource("15_falling")]
+position = Vector2(2784, 256)
+
+[node name="FallingPlatform4" parent="Platforms" instance=ExtResource("15_falling")]
+position = Vector2(2888, 256)
+
+[node name="FallingPlatform5" parent="Platforms" instance=ExtResource("15_falling")]
+position = Vector2(2992, 272)
+
+[node name="FallingPlatform6" parent="Platforms" instance=ExtResource("15_falling")]
+position = Vector2(4040, 288)
+
+[node name="MovingPlatform3" parent="Platforms" instance=ExtResource("14_moving")]
+position = Vector2(4144, 288)
+move_offset = Vector2(112, 0)
+travel_time = 2.1
+pause_time = 0.4
+
+[node name="FallingPlatform7" parent="Platforms" instance=ExtResource("15_falling")]
+position = Vector2(4480, 272)
+
+[node name="MovingPlatform4" parent="Platforms" instance=ExtResource("14_moving")]
+position = Vector2(5424, 304)
+move_offset = Vector2(80, -32)
+travel_time = 1.9
+pause_time = 0.45
+
+[node name="Traps" type="Node2D" parent="."]
+
+[node name="SpikeTrap1" parent="Traps" instance=ExtResource("16_spike")]
+position = Vector2(352, 320)
+
+[node name="FallingStalactite1" parent="Traps" instance=ExtResource("17_stalactite")]
+position = Vector2(640, 96)
+
+[node name="SpikeTrap2" parent="Traps" instance=ExtResource("16_spike")]
+position = Vector2(1024, 304)
+
+[node name="FallingStalactite2" parent="Traps" instance=ExtResource("17_stalactite")]
+position = Vector2(1512, 96)
+
+[node name="SpikeTrap3" parent="Traps" instance=ExtResource("16_spike")]
+position = Vector2(1904, 304)
+
+[node name="FallingStalactite3" parent="Traps" instance=ExtResource("17_stalactite")]
+position = Vector2(2400, 96)
+
+[node name="SpikeTrap4" parent="Traps" instance=ExtResource("16_spike")]
+position = Vector2(3168, 288)
+
+[node name="FallingStalactite4" parent="Traps" instance=ExtResource("17_stalactite")]
+position = Vector2(3232, 80)
+
+[node name="SpikeTrap5" parent="Traps" instance=ExtResource("16_spike")]
+position = Vector2(3776, 304)
+
+[node name="SpikeTrap6" parent="Traps" instance=ExtResource("16_spike")]
+position = Vector2(4784, 288)
+
+[node name="FallingStalactite5" parent="Traps" instance=ExtResource("17_stalactite")]
+position = Vector2(4864, 80)
+
+[node name="SpikeTrap7" parent="Traps" instance=ExtResource("16_spike")]
+position = Vector2(5776, 288)
+
+[node name="FallingStalactite6" parent="Traps" instance=ExtResource("17_stalactite")]
+position = Vector2(5904, 80)
+
+[node name="WorldBounds" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="LeftWall" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(-16, 200)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="RightWall" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(6672, 200)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(64, 320)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position = Vector2(0, -32)
+limit_left = 0
+limit_top = 0
+limit_right = 6656
+limit_bottom = 368
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="BloodMonster1" parent="Enemies" instance=ExtResource("4_patrol")]
+position = Vector2(736, 320)
+
+[node name="BloodMonster2" parent="Enemies" instance=ExtResource("4_patrol")]
+position = Vector2(1136, 304)
+
+[node name="Demon1" parent="Enemies" instance=ExtResource("5_chaser")]
+position = Vector2(2064, 304)
+
+[node name="BloodMonster3" parent="Enemies" instance=ExtResource("4_patrol")]
+position = Vector2(2176, 304)
+
+[node name="BloodMonster4" parent="Enemies" instance=ExtResource("4_patrol")]
+position = Vector2(2512, 320)
+
+[node name="BloodMonster5" parent="Enemies" instance=ExtResource("4_patrol")]
+position = Vector2(3360, 288)
+
+[node name="Demon2" parent="Enemies" instance=ExtResource("5_chaser")]
+position = Vector2(3488, 288)
+
+[node name="BloodMonster6" parent="Enemies" instance=ExtResource("4_patrol")]
+position = Vector2(3888, 304)
+
+[node name="Demon3" parent="Enemies" instance=ExtResource("5_chaser")]
+position = Vector2(4688, 288)
+
+[node name="BloodMonster7" parent="Enemies" instance=ExtResource("4_patrol")]
+position = Vector2(4944, 288)
+
+[node name="Demon4" parent="Enemies" instance=ExtResource("5_chaser")]
+position = Vector2(5216, 304)
+
+[node name="BloodMonster8" parent="Enemies" instance=ExtResource("4_patrol")]
+position = Vector2(5680, 288)
+
+[node name="Demon5" parent="Enemies" instance=ExtResource("5_chaser")]
+position = Vector2(5888, 288)
+
+[node name="StoryNPC" parent="." instance=ExtResource("13_npc")]
+position = Vector2(6480, 288)
+
+[node name="LevelGoal" parent="." instance=ExtResource("6_goal")]
+position = Vector2(6520, 288)
+
+[node name="KillZone" parent="." instance=ExtResource("7_kill")]
+position = Vector2(3328, 440)
+
+[node name="CollisionShape2D" parent="KillZone" index="0"]
+shape = SubResource("RectangleShape2D_long_kill")
+
+[editable path="KillZone"]

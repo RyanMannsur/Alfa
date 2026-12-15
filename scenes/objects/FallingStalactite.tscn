@@ -1,0 +1,47 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/FallingStalactite.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/abyss_caves/props.png" id="2_props"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stal"]
+atlas = ExtResource("2_props")
+region = Rect2(656, 150, 48, 81)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hazard"]
+size = Vector2(14, 34)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trigger"]
+size = Vector2(56, 220)
+
+[node name="FallingStalactite" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Anchor" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Anchor"]
+scale = Vector2(0.55, 0.55)
+texture = SubResource("AtlasTexture_stal")
+centered = false
+offset = Vector2(-24, 0)
+
+[node name="HazardArea" type="Area2D" parent="Anchor"]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Anchor/HazardArea"]
+position = Vector2(0, 24)
+shape = SubResource("RectangleShape2D_hazard")
+
+[node name="GroundRay" type="RayCast2D" parent="Anchor"]
+position = Vector2(0, 38)
+target_position = Vector2(0, 8)
+collision_mask = 1
+
+[node name="TriggerArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TriggerArea"]
+position = Vector2(0, 122)
+shape = SubResource("RectangleShape2D_trigger")

@@ -4,13 +4,13 @@ tags:
   - narrativa
   - fantasia-sombria
   - olyra
-status: fase-1-implementada
+status: historia-arco-1-completo
 ---
 
 # 04 — Lore e Narrativa (Fantasia Sombria)
 
 > [!INFO] Premissa Central
-> Em **Olyra**, um jogo de **Fantasia Sombria** (inspirado em *Hollow Knight* e *Castlevania*), a protagonista **Olyra** acorda sem memória com pequenos chifres, uma adaga cerimonial e uma marca ardendo no peito. Sem saber, **ela é a própria chave viva de uma prisão antiga** — e o personagem encapuzado que a guia nos portais é o verdadeiro prisioneiro/vilão manipulando-a para ser libertado por dentro.
+> Em **Olyra**, um jogo de **Fantasia Sombria** (inspirado em *Hollow Knight* e *Castlevania*), a protagonista **Olyra** — uma guardiã poderosa que dormiu por séculos — acorda sem memória com uma adaga cerimonial e uma marca ardendo no peito. Sem ela, os prisioneiros antigos não conseguem quebrar os Faróis; aproveitando-se da amnésia dela, **Malakor** (o primeiro dos Cinco Prisioneiros) se disfarça de guia para fazê-la abrir seus selos.
 >
 > **Identidade nos Diálogos:** Embora o título do jogo já seja **Olyra**, nos diálogos da Fase 1 o nome dela aparece como **`???`**, pois ela ainda não lembra quem é — o nome verdadeiro será revelado gradualmente em fases futuras.
 
@@ -32,9 +32,10 @@ status: fase-1-implementada
 
 | Fase / Ato | Bioma | Personagem no Portal | Papel na Trama |
 | :--- | :--- | :--- | :--- |
-| **Fase 1 (Implementada)** | *Campos Estrelados* (`Stringstar Fields`) | **Viajante Encapuzado** (`StoryNPC`) | Despertar no chão sem memória; o Viajante planta a urgência da maldição e aponta para as Ruínas. |
-| **Fase 2 (Planejada)** | *As Ruínas Esquecidas* (`Final`) | **Disfarce do Vilão** (Sentinela / Aliado) | A protagonista vê símbolos de sua ordem; o vilão a convence de que os guardiões a traíram. |
-| **Fase 3 + Duelo Final (Planejada)** | *Cavernas do Abismo* (`PixelFantasy_Caves`) | **O Vilão Revelado** (mesma figura da Fase 1) | Ao abrir o último selo, as correntes caem, o capuz revela o sorriso verdadeiro e inicia o **Duelo Final (Boss Fight)**. |
+| **Fase 1 (Implementada)** | *Campos Estrelados* (`Stringstar Fields`) | **Viajante Encapuzado** (`StoryNPC`) | Desperta de um longo sono sem memória; o Viajante se passa por outro preso e aponta os Faróis como alívio para a marca. |
+| **Fase 2 (Implementada)** | *As Ruínas Esquecidas* (`Final`) | **Disfarce do Vilão** (`StoryNPC` no portal) | Reconhece o símbolo de sua adaga nas estátuas antigas e nota a fúria dos guardiões perto dos portais. |
+| **Fase 3 (Implementada)** | *Cavernas do Abismo* (`PixelFantasy_Caves_1.0`) | **Malakor** (`StoryNPC` no 3º portal) | Ao ver seu nome no 3º Farol, Olyra lembra que selou a prisão; **Malakor** (1º dos Cinco) revela que ela dormiu por séculos. |
+| **Fase 4 — Duelo Final (Implementada)** | *Câmara do Altar* | **Boss: Malakor** (`PrisonerBoss`) | Duelo direto contra Malakor; ao ser selado, ele revela que outros quatro prisioneiros já sentiram os Faróis caírem, deixando o mistério do sono aberto. |
 
 ---
 

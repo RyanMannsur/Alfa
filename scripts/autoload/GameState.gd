@@ -6,6 +6,9 @@ const MAIN_MENU_SCENE := "res://scenes/main/MainMenu.tscn"
 ## Lista ordenada das fases do jogo. Adicione novas fases aqui para escalar o projeto.
 const LEVELS: Array[String] = [
 	"res://scenes/levels/Level_01.tscn",
+	"res://scenes/levels/Level_02.tscn",
+	"res://scenes/levels/Level_03.tscn",
+	"res://scenes/levels/Level_04.tscn",
 ]
 
 var current_level_index: int = 0

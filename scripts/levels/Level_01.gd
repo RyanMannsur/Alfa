@@ -19,12 +19,12 @@ func _on_level_intro() -> void:
 		{
 			"speaker": "???",
 			"color": COLOR_PLAYER,
-			"text": "...Minha cabeça... Onde eu estou? Não me lembro nem do meu nome...",
+			"text": "Quanto tempo eu dormi?... Não lembro nem do meu próprio nome.",
 		},
 		{
 			"speaker": "???",
 			"color": COLOR_PLAYER,
-			"text": "Essa marca no meu peito está queimando. Preciso encontrar uma saída deste lugar.",
+			"text": "Só sinto essa marca queimando no peito e o peso desta lâmina. Preciso sair daqui.",
 		},
 	]
 	dialogue_ui.start_dialogue(intro_lines)
@@ -49,22 +49,17 @@ func _before_level_complete(on_finished: Callable) -> void:
 		{
 			"speaker": "Viajante Encapuzado",
 			"color": COLOR_GUIDE,
-			"text": "Você finalmente despertou... e ainda segura essa lâmina como se soubesse o que fez.",
+			"text": "Você finalmente acordou. Cuidado: as criaturas daqui atacam qualquer um que chegue perto dos Faróis.",
 		},
 		{
 			"speaker": "???",
 			"color": COLOR_PLAYER,
-			"text": "Quem é você?! Que lugar é este, e por que aquelas criaturas me atacaram?",
+			"text": "Quem é você? Que lugar é este?",
 		},
 		{
 			"speaker": "Viajante Encapuzado",
 			"color": COLOR_GUIDE,
-			"text": "Sou apenas outro prisioneiro. A corrupção daqui quer te devorar antes que você encontre a cura.",
-		},
-		{
-			"speaker": "Viajante Encapuzado",
-			"color": COLOR_GUIDE,
-			"text": "Atravesse o Farol azul. Cada portal purifica essa marca... Vá para as Ruínas. Eu vou logo atrás.",
+			"text": "Só mais um preso tentando sair. Atravesse o Farol azul — ele acalma essa marca no seu peito. Siga pelas Ruínas, eu te encontro lá.",
 		},
 	]
 	dialogue_ui.start_dialogue(ending_lines)

@@ -3,7 +3,7 @@ tags:
   - roadmap
   - planejamento
   - milestones
-status: fase-1-entregue
+status: jogo-completo-implementado
 ---
 
 # 03 — Roadmap de Desenvolvimento e Fases
@@ -36,8 +36,9 @@ status: fase-1-entregue
 
 ## O Que Falta / Próximos Passos (Pós-Validação da Fase 1)
 - [x] **Áudio (Fase 1):** Trilhas sonoras em loop (`bgm_menu.wav`, `bgm_level1.wav`) e 9 efeitos sonoros (`sfx_*.wav`) sintetizados e integrados via `AudioManager.gd` (facilmente substituíveis no futuro mantendo os nomes).
-- [ ] **Fase 2 (`Level_02.tscn`):** Importar apenas os insumos necessários do pacote `Final` (em `C:\projetos\Alfa\Assets\Final`), criar plataformas móveis/que caem e cadastrar a cena em `GameState.LEVELS`.
-- [ ] **Fase 3 (`Level_03.tscn`):** Importar apenas os insumos necessários de `PixelFantasy_Caves_1.0`, adicionar armadilhas e desafio final.
+- [x] **Fase 2 (`Level_02.tscn`):** Importados apenas os insumos necessários do pacote `Final` (`res://assets/tilesets/forgotten_ruins/`), criadas plataformas móveis (`MovingPlatform`) e que caem (`FallingPlatform`), sintetizada a trilha `bgm_level2.wav` e cadastrada a cena em `GameState.LEVELS`.
+- [x] **Fase 3 (`Level_03.tscn`):** Importados apenas os insumos necessários de `PixelFantasy_Caves_1.0` (`res://assets/tilesets/abyss_caves/`), criadas armadilhas (`SpikeTrap`, `FallingStalactite`), sintetizada a trilha `bgm_level3.wav` e cadastrada a cena em `GameState.LEVELS`.
+- [x] **Fase 4 — Duelo Final (`Level_04.tscn`):** Arena dedicada (`AltarMapBuilder`) com o Boss **Malakor** (`PrisonerBoss`, `BossBolt`, `BossShadowSpike`), barra de vida no `GameHUD`, trilha `bgm_boss.wav` e encerramento aberto para os outros quatro prisioneiros em `GameState.LEVELS`.
 
 ---
 

@@ -1,0 +1,43 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/MovingPlatform.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/forgotten_ruins/tileset.png" id="2_tex"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_left"]
+atlas = ExtResource("2_tex")
+region = Rect2(64, 249, 16, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mid"]
+atlas = ExtResource("2_tex")
+region = Rect2(80, 249, 32, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_right"]
+atlas = ExtResource("2_tex")
+region = Rect2(176, 249, 16, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plat"]
+size = Vector2(62, 12)
+
+[node name="MovingPlatform" type="AnimatableBody2D"]
+collision_layer = 1
+collision_mask = 0
+sync_to_physics = true
+script = ExtResource("1_script")
+
+[node name="Visuals" type="Node2D" parent="."]
+
+[node name="LeftCap" type="Sprite2D" parent="Visuals"]
+position = Vector2(-24, 11)
+texture = SubResource("AtlasTexture_left")
+
+[node name="Middle" type="Sprite2D" parent="Visuals"]
+position = Vector2(0, 11)
+texture = SubResource("AtlasTexture_mid")
+
+[node name="RightCap" type="Sprite2D" parent="Visuals"]
+position = Vector2(24, 11)
+texture = SubResource("AtlasTexture_right")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_plat")

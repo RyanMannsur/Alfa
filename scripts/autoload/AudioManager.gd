@@ -3,6 +3,9 @@ extends Node
 
 const BGM_MENU := preload("res://assets/audio/bgm_menu.wav")
 const BGM_LEVEL_1 := preload("res://assets/audio/bgm_level1.wav")
+const BGM_LEVEL_2 := preload("res://assets/audio/bgm_level2.wav")
+const BGM_LEVEL_3 := preload("res://assets/audio/bgm_level3.wav")
+const BGM_BOSS := preload("res://assets/audio/bgm_boss.wav")
 
 const SFX_STREAMS: Dictionary = {
 	&"jump": preload("res://assets/audio/sfx_jump.wav"),
@@ -44,8 +47,15 @@ func play_menu_music() -> void:
 	_play_bgm(&"menu", BGM_MENU)
 
 
-func play_level_music(_level_index: int = 0) -> void:
-	_play_bgm(&"level_1", BGM_LEVEL_1)
+func play_level_music(level_index: int = 0) -> void:
+	if level_index >= 3:
+		_play_bgm(&"boss", BGM_BOSS)
+	elif level_index == 2:
+		_play_bgm(&"level_3", BGM_LEVEL_3)
+	elif level_index == 1:
+		_play_bgm(&"level_2", BGM_LEVEL_2)
+	else:
+		_play_bgm(&"level_1", BGM_LEVEL_1)
 
 
 func stop_music() -> void:

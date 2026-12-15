@@ -104,7 +104,7 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(0.75, 0.82, 0.95, 1)
 theme_override_font_sizes/font_size = 11
-text = "Plataforma 2D • Fase 1 (Demo)"
+text = "Plataforma 2D • Fases 1 a 3 + Duelo Final"
 horizontal_alignment = 1
 
 [node name="PlayButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer"]
